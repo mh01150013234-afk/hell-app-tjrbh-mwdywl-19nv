@@ -9,21 +9,21 @@
   "needsInternet": true,
   "native": true,
   "dependencies": [],
-  "manifest": {
-    "receivers": [
-      {
-        "name": "com.hellbuilder.app.modules.pingdemo.PingReceiver",
-        "exported": false
-      }
-    ]
-  },
+  "manifest": {},
   "source": {
     "libraries": [],
-    "apis": ["BroadcastReceiver"],
-    "files": ["modules/ping-demo/native/PingReceiver.kt", "modules/ping-demo/screen.js"]
+    "apis": [
+      "BroadcastReceiver"
+    ],
+    "files": [
+      "modules/ping-demo/native/CommandEntry.kt",
+      "modules/ping-demo/screen.js"
+    ]
   },
   "license": "Apache-2.0",
-  "notes": ["Throwaway module for the end-to-end placement test."],
+  "notes": [
+    "Throwaway module: proves a module can answer its own bot command with no shell change."
+  ],
   "bot": [
     {
       "command": "ping",
