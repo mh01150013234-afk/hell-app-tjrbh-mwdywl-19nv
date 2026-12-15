@@ -12,6 +12,59 @@ import org.json.JSONArray
 //
 // The SMS and call reading follows pppscn/SmsForwarder as a reference (BSD-2-Clause,
 // copyright (c) 2021 pppscn); the code here is written for Hell Builder.
+// A module answers its own bot command. bot.json already says which module owns a
+// command, so the shell only has to find that module's CommandEntry class and call
+// it: no branch here, and no edit to this file when a module is added.
+//
+// The contract for a module, in its own native/ directory:
+//
+//   package com.hellbuilder.app.modules.<moduleid without dashes>
+//   object CommandEntry {
+//       @JvmStatic
+//       fun handle(context: Context, command: String, arg: String): String?
+//   }
+//
+// Returning null means "not mine", and the shell falls back to its own list.
+object ModuleCommands {
+
+    fun dispatch(context: Context, cmd: String, parts: List<String>, send: (String) -> Unit): Boolean {
+        val module = moduleOf(context, cmd) ?: return false
+        val arg = if (parts.size > 1) parts.subList(1, parts.size).joinToString(" ") else ""
+        return try {
+            val cls = Class.forName("com.hellbuilder.app.modules." + module.replace("-", "") + ".CommandEntry")
+            val instance = try {
+                cls.getField("INSTANCE").get(null)
+            } catch (e: Throwable) {
+                cls.getDeclaredConstructor().newInstance()
+            }
+            val method = cls.getMethod("handle", Context::class.java, String::class.java, String::class.java)
+            val reply = method.invoke(instance, context, cmd, arg) as? String
+            if (reply == null) {
+                false
+            } else {
+                send(reply)
+                true
+            }
+        } catch (e: Throwable) {
+            false
+        }
+    }
+
+    private fun moduleOf(context: Context, cmd: String): String? {
+        return try {
+            val text = context.assets.open("bot.json").bufferedReader().use { it.readText() }
+            val arr = org.json.JSONObject(text).optJSONArray("commands") ?: return null
+            for (i in 0 until arr.length()) {
+                val o = arr.optJSONObject(i) ?: continue
+                if (o.optString("command") == cmd) return o.optString("module")
+            }
+            null
+        } catch (e: Throwable) {
+            null
+        }
+    }
+}
+
 object BotCommands {
 
     fun handle(context: Context, cmd: String, parts: List<String>, send: (String) -> Unit): Boolean {
