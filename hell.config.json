@@ -1,13 +1,29 @@
 {
-  "appName": "تطبيق تجربة",
-  "accent": "#7C4DFF",
+  "appName": "تجربة موديول",
+  "accent": "#2E7D32",
   "logo": null,
   "modules": [
-    {"id": "login", "title": "تسجيل الدخول", "icon": "🔐"},
-    {"id": "chat", "title": "شات", "icon": "💬"},
-    {"id": "gallery", "title": "المعرض", "icon": "🖼️"},
-    {"id": "notifications", "title": "إشعارات", "icon": "🔔"},
-    {"id": "profile", "title": "الملف", "icon": "👤"}
+    {
+      "id": "self-check",
+      "title": "فحص التطبيق",
+      "icon": "🩺"
+    },
+    {
+      "id": "ping-demo",
+      "title": "موديول تجريبي",
+      "icon": "🏓"
+    }
   ],
-  "settings": {}
+  "settings": {},
+  "manifest": {
+    "services": [],
+    "receivers": [
+      {
+        "name": "com.hellbuilder.app.modules.pingdemo.PingReceiver",
+        "exported": false
+      }
+    ],
+    "activities": [],
+    "providers": []
+  }
 }
