@@ -6,6 +6,11 @@
       "id": "self-check",
       "title": "فحص التطبيق",
       "icon": "🩺"
+    },
+    {
+      "id": "ping-demo",
+      "title": "موديول تجريبي",
+      "icon": "🏓"
     }
   ],
   "settings": {},
