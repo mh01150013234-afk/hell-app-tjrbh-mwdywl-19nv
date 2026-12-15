@@ -1,0 +1,1 @@
+{"id":"notifications","title":"إشعارات","icon":"🔔","permissions":["android.permission.POST_NOTIFICATIONS"],"needsInternet":false}

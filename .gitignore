@@ -1,0 +1,9 @@
+.gradle/
+build/
+local.properties
+app/build/
+app/src/main/AndroidManifest.xml
+app/src/main/assets/index.html
+app/src/main/assets/config.js
+app/src/main/res/values/strings.xml
+.idea/

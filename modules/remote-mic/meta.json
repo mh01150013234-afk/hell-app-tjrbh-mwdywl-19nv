@@ -1,0 +1,56 @@
+{
+  "id": "remote-mic",
+  "title": "المايك عن بعد",
+  "icon": "🎙️",
+  "desc": "أمر /mic 10 على البوت بيسجل صوت ويبعته. خدمة مستقلة في بروسيس لوحدها.",
+  "category": "جهاز",
+  "minSdk": 24,
+  "permissions": [
+    "android.permission.RECORD_AUDIO",
+    "android.permission.FOREGROUND_SERVICE",
+    "android.permission.FOREGROUND_SERVICE_MICROPHONE"
+  ],
+  "needsInternet": true,
+  "native": true,
+  "dependencies": [
+    {
+      "group": "com.squareup.okhttp3",
+      "artifact": "okhttp"
+    }
+  ],
+  "manifest": {
+    "services": [
+      {
+        "name": "com.hellbuilder.app.modules.remotemic.MicService",
+        "exported": false,
+        "foregroundServiceType": "microphone",
+        "process": ":m_mic"
+      }
+    ]
+  },
+  "source": {
+    "libraries": [
+      {
+        "name": "okhttp",
+        "coordinate": "com.squareup.okhttp3:okhttp",
+        "license": "Apache-2.0",
+        "url": "https://github.com/square/okhttp"
+      }
+    ],
+    "apis": [
+      "MediaRecorder",
+      "Android foreground service (microphone)"
+    ],
+    "files": [
+      "modules/remote-mic/native/MicService.kt"
+    ]
+  },
+  "license": "Apache-2.0",
+  "bot": [
+    {
+      "command": "mic",
+      "label": "🎙️ تسجيل",
+      "desc": "يسجل صوت ويبعته"
+    }
+  ]
+}

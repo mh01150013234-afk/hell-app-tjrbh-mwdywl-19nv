@@ -1,0 +1,32 @@
+{
+  "id": "automation",
+  "title": "تنبيهات تلقائية",
+  "icon": "🤖",
+  "desc": "رسالة واحدة على البوت لما البطارية تقل، أو الشاحن يتفصل، أو التليفون يتحرك، أو الموقع يقف عن الإرسال. أوامر: /rules و /rules off.",
+  "category": "جهاز",
+  "minSdk": 24,
+  "permissions": [
+    "android.permission.POST_NOTIFICATIONS"
+  ],
+  "needsInternet": true,
+  "native": false,
+  "connection": "telegram",
+  "manifest": {},
+  "source": {
+    "libraries": [],
+    "apis": [
+      "BatteryManager",
+      "ACTION_POWER_DISCONNECTED",
+      "the tracking service"
+    ],
+    "files": []
+  },
+  "license": "Apache-2.0",
+  "bot": [
+    {
+      "command": "rules",
+      "label": "🤖 التنبيهات التلقائية",
+      "desc": "يعرض التنبيهات الشغالة (بطارية، شاحن، حركة، وقفة الموقع). /rules off يوقفها و /rules on يرجّعها."
+    }
+  ]
+}

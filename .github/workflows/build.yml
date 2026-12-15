@@ -1,0 +1,71 @@
+name: Build APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Generate app from hell.config.json
+        run: python3 tools/generate.py hell.config.json
+
+      - name: Build release APK (unsigned)
+        run: gradle --no-daemon assembleRelease -PhellVersionCode=${{ github.run_number }}
+
+      - name: Sign with this app's key
+        env:
+          KEY_B64: ${{ secrets.HELL_SIGN_KEY_B64 }}
+          CERT_B64: ${{ secrets.HELL_SIGN_CERT_B64 }}
+        run: |
+          set -e
+          if [ -z "$KEY_B64" ] || [ -z "$CERT_B64" ]; then
+            echo "::error::مفتاح التوقيع مش موجود للتطبيق ده. البناء اتوقف بدل ما يطلع نسخة مش قابلة للتحديث."
+            exit 1
+          fi
+          mkdir -p out
+          printf '%s' "$KEY_B64" | base64 -d > "$RUNNER_TEMP/key.pk8"
+          printf '%s' "$CERT_B64" | base64 -d > "$RUNNER_TEMP/cert.der"
+          APKSIGNER="$(ls -d "$ANDROID_HOME"/build-tools/* | tail -1)/apksigner"
+          "$APKSIGNER" sign --key "$RUNNER_TEMP/key.pk8" --cert "$RUNNER_TEMP/cert.der" \
+            --v1-signing-enabled false --v2-signing-enabled true \
+            --out out/app.apk app/build/outputs/apk/release/app-release-unsigned.apk
+          "$APKSIGNER" verify --print-certs out/app.apk | tee sign.txt
+          APP_NAME=$(python3 -c "import json;print(json.load(open('hell.config.json')).get('appName','app'))")
+          echo "APP_NAME=$APP_NAME" >> "$GITHUB_ENV"
+          FINGERPRINT=$(grep -i 'certificate SHA-256' sign.txt | head -1 | sed 's/.*: //')
+          echo "FINGERPRINT=$FINGERPRINT" >> "$GITHUB_ENV"
+          echo "### توقيع النسخة" >> "$GITHUB_STEP_SUMMARY"
+          echo "بصمة الشهادة: $FINGERPRINT" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: hell-apk
+          path: out/app.apk
+
+      - name: Publish release
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="build-${{ github.run_number }}"
+          gh release create "$TAG" out/app.apk \
+            --repo "${{ github.repository }}" \
+            --title "$APP_NAME - $TAG" \
+            --notes "Build from Hell Builder — certificate SHA-256: ${FINGERPRINT}" || true

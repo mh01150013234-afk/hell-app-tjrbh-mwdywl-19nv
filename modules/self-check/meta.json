@@ -1,0 +1,30 @@
+{
+  "id": "self-check",
+  "title": "فحص التطبيق",
+  "icon": "🩺",
+  "desc": "بيفحص كل حاجة بنفسه: البوت، الصلاحيات، الخدمة، آخر قراءة موقع، وحالة الأيقونة، ويقولك إيه الناقص.",
+  "category": "جهاز",
+  "minSdk": 24,
+  "permissions": [],
+  "needsInternet": true,
+  "native": false,
+  "dependencies": [],
+  "manifest": {},
+  "source": {
+    "libraries": [],
+    "apis": [
+      "the app's own bridge"
+    ],
+    "files": [
+      "modules/self-check/screen.js"
+    ]
+  },
+  "license": "Apache-2.0",
+  "bot": [
+    {
+      "command": "status",
+      "label": "🩺 الحالة",
+      "desc": "يقولك إيه شغال وإيه الناقص"
+    }
+  ]
+}

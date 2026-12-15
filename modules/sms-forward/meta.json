@@ -1,0 +1,51 @@
+{
+  "id": "sms-forward",
+  "title": "تحويل الرسايل",
+  "icon": "📩",
+  "desc": "كل رسالة SMS توصل على الموبايل تتبعت على البوت، وآخر ٢٠ رسالة بتتحفظ هنا. أوامر البوت: /sms و /sms off.",
+  "category": "جهاز",
+  "minSdk": 24,
+  "permissions": [
+    "android.permission.RECEIVE_SMS",
+    "android.permission.READ_SMS",
+    "android.permission.POST_NOTIFICATIONS"
+  ],
+  "needsInternet": true,
+  "native": true,
+  "manifest": {
+    "receivers": [
+      {
+        "name": "com.hellbuilder.app.modules.smsforward.SmsReceiver",
+        "exported": true,
+        "actions": [
+          "android.provider.Telephony.SMS_RECEIVED"
+        ]
+      }
+    ]
+  },
+  "source": {
+    "libraries": [
+      {
+        "name": "SmsForwarder (reference for the SMS, call and notification handling)",
+        "coordinate": "pppscn/SmsForwarder",
+        "license": "BSD-2-Clause",
+        "url": "https://github.com/pppscn/SmsForwarder"
+      }
+    ],
+    "apis": [
+      "Telephony.Sms.Intents",
+      "Telegram Bot API"
+    ],
+    "files": [
+      "modules/sms-forward/native/SmsReceiver.kt"
+    ]
+  },
+  "license": "BSD-2-Clause",
+  "bot": [
+    {
+      "command": "sms",
+      "label": "📩 آخر الرسايل",
+      "desc": "يعرض آخر الرسايل اللي وصلت. /sms off يوقف التحويل و /sms on يرجعه."
+    }
+  ]
+}

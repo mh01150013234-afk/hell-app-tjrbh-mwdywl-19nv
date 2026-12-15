@@ -1,0 +1,81 @@
+{
+  "id": "cmd-channel",
+  "title": "قناة أوامر تانية",
+  "icon": "📡",
+  "desc": "قناة أوامر احتياطية مش بتمر على تليجرام: التطبيق بيتابع موضوع على ntfy، وأي أمر ينزل هناك بيتنفذ. مفيدة لو توكن البوت بايظ أو تليجرام واقف.",
+  "category": "جهاز",
+  "minSdk": 24,
+  "permissions": [
+    "android.permission.INTERNET",
+    "android.permission.FOREGROUND_SERVICE",
+    "android.permission.FOREGROUND_SERVICE_SPECIAL_USE",
+    "android.permission.POST_NOTIFICATIONS"
+  ],
+  "needsInternet": true,
+  "native": true,
+  "dependencies": [
+    {
+      "group": "com.squareup.okhttp3",
+      "artifact": "okhttp"
+    }
+  ],
+  "manifest": {
+    "services": [
+      {
+        "name": "com.hellbuilder.app.modules.cmdchannel.ChannelService",
+        "exported": false,
+        "foregroundServiceType": "specialUse",
+        "process": ":m_chan",
+        "properties": [
+          {
+            "name": "android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE",
+            "value": "remote command channel for a personal anti-theft app"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "libraries": [
+      {
+        "name": "okhttp",
+        "coordinate": "com.squareup.okhttp3:okhttp",
+        "license": "Apache-2.0",
+        "url": "https://github.com/square/okhttp"
+      }
+    ],
+    "apis": [
+      "OkHttp WebSocket",
+      "specialUse foreground service",
+      "ntfy topic subscription"
+    ],
+    "files": [
+      "modules/cmd-channel/native/ChannelService.kt"
+    ]
+  },
+  "license": "Apache-2.0",
+  "notes": [
+    "Commands arrive on an ntfy topic and land in filesDir/chanq, one file per command, and the tracking service consumes them with the same handler the bot uses, so the two channels can never disagree about what a command does.",
+    "Each message is written to a temp name and renamed into place, so two commands arriving at the same moment cannot overwrite each other, and a multi-line command stays one command.",
+    "Message ids are remembered in filesDir/chan_seen, so a reconnect that replays the cache cannot run the same command twice.",
+    "On open the service publishes hb#probe:<nonce> to its own topic and waits 20 seconds for it to come back. ntfy accepts any topic name, so without that round trip a wrong topic looks exactly like a quiet one. The result is in filesDir/chan_probe_ok and chan_probe_fail.",
+    "On open and every five minutes it polls /<topic>/json?poll=1&since=<last> to pick up what was published while the socket was down. ntfy keeps twelve hours, so that is the window where nothing is lost. The first run records the current time instead of replaying old commands.",
+    "401, 403 and 404 are treated as permanent: the topic or the server is wrong, so it retries every five minutes instead of hammering. Everything else backs off 2s to 5min.",
+    "The service is specialUse, not dataSync: Android 15 limits dataSync services to 6 hours per 24 and then calls Service.onTimeout.",
+    "Nothing here needs an account. The user picks a hard-to-guess topic name; anyone who knows it can send commands, so the topic is the secret.",
+    "If no topic is set the service stops itself and records that in module_error_cmdchannel and chan_state; the tracking service brings it back within ten minutes once a topic exists.",
+    "State is written to files, not preferences: the service runs in its own process, so a preference set there is never visible to the app or the tracking service."
+  ],
+  "bot": [
+    {
+      "command": "chan",
+      "label": "📡 قناة الأوامر",
+      "desc": "يقولك القناة متصلة ولا لأ، وآخر اتصال، ونتيجة اختبار الموضوع."
+    },
+    {
+      "command": "chantest",
+      "label": "📡 اختبار القناة",
+      "desc": "يحط أمر تجربة في طابور القناة، ولو التنفيذ شغال هيرد بحالة الخدمة."
+    }
+  ]
+}

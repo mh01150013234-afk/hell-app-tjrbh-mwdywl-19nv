@@ -1,0 +1,49 @@
+{
+  "id": "sms-command",
+  "title": "أوامر بالرسايل",
+  "icon": "✉️",
+  "desc": "لو مفيش إنترنت، ابعت رسالة من رقمك فيها hb#loc فيرد عليك بالموقع برسالة. محتاج صلاحية الرسايل، فمش بيتثبت غير بعد موافقة Play Protect.",
+  "category": "جهاز",
+  "minSdk": 24,
+  "permissions": [
+    "android.permission.RECEIVE_SMS",
+    "android.permission.SEND_SMS",
+    "android.permission.POST_NOTIFICATIONS"
+  ],
+  "needsInternet": false,
+  "native": true,
+  "connection": "telegram",
+  "requiresVerifiedInstall": true,
+  "blockedPermissions": [
+    "android.permission.RECEIVE_SMS"
+  ],
+  "manifest": {
+    "receivers": [
+      {
+        "name": "com.hellbuilder.app.modules.smscommand.SmsCommandReceiver",
+        "exported": true,
+        "actions": [
+          "android.provider.Telephony.SMS_RECEIVED"
+        ]
+      }
+    ]
+  },
+  "source": {
+    "libraries": [],
+    "apis": [
+      "Telephony.Sms.Intents",
+      "SmsManager"
+    ],
+    "files": [
+      "modules/sms-command/native/SmsCommandReceiver.kt"
+    ]
+  },
+  "license": "Apache-2.0",
+  "bot": [
+    {
+      "command": "smscmd",
+      "label": "✉️ أوامر الرسايل",
+      "desc": "بيقولك الرقم الموثوق وصيغة الأمر"
+    }
+  ]
+}

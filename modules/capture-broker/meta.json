@@ -1,0 +1,36 @@
+{
+  "id": "capture-broker",
+  "title": "التصوير من الخلفية",
+  "icon": "🪟",
+  "desc": "أندرويد ١٤ مش بيسمح لتطبيق في الخلفية يشغّل الكاميرا أو المايك. الشاشة دي بتفتح شاشة شفافة لجزء من الثانية عشان التطبيق يبقى في المقدمة، وبعدها التصوير يشتغل.",
+  "category": "جهاز",
+  "minSdk": 24,
+  "permissions": [
+    "android.permission.SYSTEM_ALERT_WINDOW",
+    "android.permission.WAKE_LOCK"
+  ],
+  "needsInternet": false,
+  "native": true,
+  "dependencies": [],
+  "manifest": {
+    "activities": [
+      {
+        "name": "com.hellbuilder.app.modules.capturebroker.BrokerActivity",
+        "exported": false
+      }
+    ]
+  },
+  "source": {
+    "libraries": [],
+    "apis": [
+      "transparent activity",
+      "showWhenLocked / turnScreenOn",
+      "startForegroundService from the foreground"
+    ],
+    "files": [
+      "modules/capture-broker/native/BrokerActivity.kt"
+    ]
+  },
+  "license": "Apache-2.0",
+  "bot": []
+}

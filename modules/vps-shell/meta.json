@@ -1,0 +1,44 @@
+{
+  "id": "vps-shell",
+  "title": "سيرفر VPS",
+  "icon": "🖥️",
+  "desc": "بيوصل بالسيرفر بتاعك عن طريق SSH (من خطوة الاتصال) وينفّذ أمر ويرجّع الناتج.",
+  "category": "جهاز",
+  "minSdk": 24,
+  "permissions": [
+    "android.permission.INTERNET"
+  ],
+  "needsInternet": true,
+  "native": true,
+  "dependencies": [
+    {
+      "group": "com.github.mwiede",
+      "artifact": "jsch"
+    }
+  ],
+  "manifest": {
+    "activities": [
+      {
+        "name": "com.hellbuilder.app.modules.vpsshell.VpsActivity",
+        "exported": false
+      }
+    ]
+  },
+  "source": {
+    "libraries": [
+      {
+        "name": "JSch (mwiede fork)",
+        "coordinate": "com.github.mwiede:jsch",
+        "license": "BSD-3-Clause",
+        "url": "https://github.com/mwiede/jsch"
+      }
+    ],
+    "apis": [
+      "SSH exec channel"
+    ],
+    "files": [
+      "modules/vps-shell/native/VpsActivity.kt"
+    ]
+  },
+  "license": "BSD-3-Clause"
+}

@@ -1,0 +1,108 @@
+{
+  "id": "track-location",
+  "title": "تتبع وبث",
+  "icon": "📍",
+  "desc": "خدمة في الخلفية بتبعت اللوكيشن لبوت تليجرام وبتسمع أوامره: /loc و /photo و /mic 10 و /stop.",
+  "category": "جهاز",
+  "minSdk": 24,
+  "permissions": [
+    "android.permission.ACCESS_FINE_LOCATION",
+    "android.permission.ACCESS_COARSE_LOCATION",
+    "android.permission.ACCESS_BACKGROUND_LOCATION",
+    "android.permission.FOREGROUND_SERVICE",
+    "android.permission.FOREGROUND_SERVICE_LOCATION",
+    "android.permission.POST_NOTIFICATIONS",
+    "android.permission.RECEIVE_BOOT_COMPLETED",
+    "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS",
+    "android.permission.SCHEDULE_EXACT_ALARM"
+  ],
+  "needsInternet": true,
+  "native": true,
+  "dependencies": [
+    {
+      "group": "com.squareup.okhttp3",
+      "artifact": "okhttp"
+    }
+  ],
+  "manifest": {
+    "services": [
+      {
+        "name": "com.hellbuilder.app.modules.tracklocation.TrackService",
+        "exported": false,
+        "foregroundServiceType": "location",
+        "process": ":m_track"
+      },
+      {
+        "name": "com.hellbuilder.app.modules.tracklocation.ReviveJobService",
+        "exported": false,
+        "permission": "android.permission.BIND_JOB_SERVICE"
+      }
+    ],
+    "receivers": [
+      {
+        "name": "com.hellbuilder.app.modules.tracklocation.BootReceiver",
+        "exported": false,
+        "actions": [
+          "android.intent.action.BOOT_COMPLETED",
+          "android.intent.action.USER_PRESENT",
+          "android.intent.action.PACKAGE_RESTARTED",
+          "android.intent.action.MY_PACKAGE_REPLACED",
+          "android.intent.action.LOCKED_BOOT_COMPLETED"
+        ],
+        "directBootAware": true,
+        "defaultToDeviceProtectedStorage": true
+      },
+      {
+        "name": "com.hellbuilder.app.modules.tracklocation.WatchdogReceiver",
+        "exported": false,
+        "actions": [
+          "com.hellbuilder.app.WATCHDOG"
+        ]
+      }
+    ]
+  },
+  "source": {
+    "libraries": [
+      {
+        "name": "okhttp",
+        "coordinate": "com.squareup.okhttp3:okhttp",
+        "license": "Apache-2.0",
+        "url": "https://github.com/square/okhttp"
+      }
+    ],
+    "apis": [
+      "Android foreground service (location)",
+      "LocationManager",
+      "Telegram Bot API"
+    ],
+    "files": [
+      "modules/track-location/native/TrackService.kt",
+      "modules/track-location/native/BootReceiver.kt",
+      "modules/track-location/native/WatchdogReceiver.kt",
+      "modules/track-location/native/ReviveJobService.kt"
+    ]
+  },
+  "license": "Apache-2.0",
+  "bot": [
+    {
+      "command": "loc",
+      "label": "📍 الموقع",
+      "desc": "يرد بلوكيشن العربية الحالي"
+    },
+    {
+      "command": "photo",
+      "label": "📷 صورة",
+      "desc": "يصوّر ويبعت الصورة"
+    },
+    {
+      "command": "mic",
+      "label": "🎙️ تسجيل ١٠ ثواني",
+      "desc": "يسجل ١٠ ثواني ويبعتها، أو /mic 30"
+    },
+    {
+      "command": "stop",
+      "label": "⏹️ إيقاف الخدمة",
+      "desc": "يوقف خدمة التتبع"
+    }
+  ]
+}

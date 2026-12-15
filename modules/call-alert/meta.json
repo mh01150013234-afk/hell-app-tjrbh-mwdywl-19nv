@@ -1,0 +1,53 @@
+{
+  "id": "call-alert",
+  "title": "تنبيه المكالمات",
+  "icon": "📞",
+  "desc": "لما تيجي مكالمة فايتة بيوصلك تنبيه على البوت، و/calls بيعرض آخر المكالمات.",
+  "category": "جهاز",
+  "minSdk": 24,
+  "permissions": [
+    "android.permission.READ_PHONE_STATE",
+    "android.permission.READ_CALL_LOG",
+    "android.permission.READ_CONTACTS",
+    "android.permission.POST_NOTIFICATIONS"
+  ],
+  "needsInternet": true,
+  "native": true,
+  "manifest": {
+    "receivers": [
+      {
+        "name": "com.hellbuilder.app.modules.callalert.CallReceiver",
+        "exported": true,
+        "actions": [
+          "android.intent.action.PHONE_STATE"
+        ]
+      }
+    ]
+  },
+  "source": {
+    "libraries": [
+      {
+        "name": "SmsForwarder (reference for the SMS, call and notification handling)",
+        "coordinate": "pppscn/SmsForwarder",
+        "license": "BSD-2-Clause",
+        "url": "https://github.com/pppscn/SmsForwarder"
+      }
+    ],
+    "apis": [
+      "TelephonyManager PHONE_STATE",
+      "ContactsContract.PhoneLookup",
+      "Telegram Bot API"
+    ],
+    "files": [
+      "modules/call-alert/native/CallReceiver.kt"
+    ]
+  },
+  "license": "BSD-2-Clause",
+  "bot": [
+    {
+      "command": "calls",
+      "label": "📞 آخر المكالمات",
+      "desc": "يعرض آخر المكالمات الفايتة. /calls off يوقف التنبيه."
+    }
+  ]
+}

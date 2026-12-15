@@ -1,0 +1,40 @@
+{
+  "id": "media-files",
+  "title": "الملفات والمعرض",
+  "icon": "📂",
+  "desc": "تصفح ملفات التليفون والمعرض من الشات نفسه: /gallery بيبعت آخر الصور كملفات، و/files بيعرض الفولدرات كأزرار والملف بيتبعت لما تدوس عليه.",
+  "category": "جهاز",
+  "minSdk": 24,
+  "permissions": [
+    "android.permission.MANAGE_EXTERNAL_STORAGE",
+    "android.permission.READ_MEDIA_IMAGES",
+    "android.permission.READ_EXTERNAL_STORAGE"
+  ],
+  "needsInternet": true,
+  "native": false,
+  "dependencies": [],
+  "manifest": {},
+  "source": {
+    "libraries": [],
+    "apis": ["MediaStore", "Environment.isExternalStorageManager", "ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION"],
+    "files": ["modules/media-files/screen.js"]
+  },
+  "license": "Apache-2.0",
+  "notes": [
+    "All files access is a special access, not a runtime permission: it can only be granted on its own settings page, so the screen opens that page and reads the current state.",
+    "The listing, the sending and the button callbacks live in the shell's command dispatcher (TrackService), because a Telegram button carries at most 64 bytes of data and a path is longer; the paths are kept in filesDir/fnav.txt and the button carries the line number.",
+    "Files above 45 MB are refused with their size instead of failing during the upload."
+  ],
+  "bot": [
+    {
+      "command": "gallery",
+      "label": "🖼 صور المعرض",
+      "desc": "آخر ٦ صور من المعرض كملفات صور، الأحدث الأول، ومعاها زر التالي."
+    },
+    {
+      "command": "files",
+      "label": "📂 ملفات التليفون",
+      "desc": "الفولدرات كأزرار. تدوس فولدر يتفتح، تدوس ملف يتبعت. فيه زر فوق وزر المعرض."
+    }
+  ]
+}

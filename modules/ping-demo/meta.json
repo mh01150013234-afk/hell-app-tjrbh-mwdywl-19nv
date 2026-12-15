@@ -1,0 +1,34 @@
+{
+  "id": "ping-demo",
+  "title": "موديول تجريبي",
+  "icon": "🏓",
+  "desc": "موديول تجريبي بيتأكد إن هيل بيلدر بياخد موديول جديد ويحطه في الشريط والقايمة والمانيفست.",
+  "category": "جهاز",
+  "minSdk": 24,
+  "permissions": [],
+  "needsInternet": true,
+  "native": true,
+  "dependencies": [],
+  "manifest": {
+    "receivers": [
+      {
+        "name": "com.hellbuilder.app.modules.pingdemo.PingReceiver",
+        "exported": false
+      }
+    ]
+  },
+  "source": {
+    "libraries": [],
+    "apis": ["BroadcastReceiver"],
+    "files": ["modules/ping-demo/native/PingReceiver.kt", "modules/ping-demo/screen.js"]
+  },
+  "license": "Apache-2.0",
+  "notes": ["Throwaway module for the end-to-end placement test."],
+  "bot": [
+    {
+      "command": "ping",
+      "label": "🏓 بينج",
+      "desc": "يرد بسطر ثابت: بينج شغال."
+    }
+  ]
+}

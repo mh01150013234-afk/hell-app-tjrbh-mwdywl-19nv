@@ -1,0 +1,50 @@
+{
+  "id": "notif-forward",
+  "title": "إشعارات التطبيقات",
+  "icon": "🔔",
+  "desc": "بيبعتلك إشعارات التطبيقات التانية (واتساب، البنك...) على البوت. محتاج تفعيل الوصول للإشعارات من الإعدادات.",
+  "category": "جهاز",
+  "minSdk": 24,
+  "permissions": [
+    "android.permission.POST_NOTIFICATIONS"
+  ],
+  "needsInternet": true,
+  "native": true,
+  "manifest": {
+    "services": [
+      {
+        "name": "com.hellbuilder.app.modules.notifforward.NotifListener",
+        "exported": true,
+        "permission": "android.permission.BIND_NOTIFICATION_LISTENER_SERVICE",
+        "actions": [
+          "android.service.notification.NotificationListenerService"
+        ]
+      }
+    ]
+  },
+  "source": {
+    "libraries": [
+      {
+        "name": "SmsForwarder (reference for the SMS, call and notification handling)",
+        "coordinate": "pppscn/SmsForwarder",
+        "license": "BSD-2-Clause",
+        "url": "https://github.com/pppscn/SmsForwarder"
+      }
+    ],
+    "apis": [
+      "NotificationListenerService",
+      "Telegram Bot API"
+    ],
+    "files": [
+      "modules/notif-forward/native/NotifListener.kt"
+    ]
+  },
+  "license": "BSD-2-Clause",
+  "bot": [
+    {
+      "command": "notif",
+      "label": "🔔 الإشعارات",
+      "desc": "يقولك تحويل الإشعارات شغال ولا محتاج تفعيل. /notif off يوقفه."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "usage-stats",
+  "title": "استخدام التطبيقات",
+  "icon": "📊",
+  "desc": "بيقوله إيه التطبيقات اللي اتفتحت وإمتى ولكام دقيقة، من سجل استخدام التليفون نفسه. محتاج «الوصول للاستخدام» من إعدادات أندرويد.",
+  "category": "جهاز",
+  "minSdk": 24,
+  "permissions": [
+    "android.permission.PACKAGE_USAGE_STATS"
+  ],
+  "needsInternet": true,
+  "native": false,
+  "dependencies": [],
+  "manifest": {},
+  "source": {
+    "libraries": [],
+    "apis": ["UsageStatsManager", "AppOpsManager", "ACTION_USAGE_ACCESS_SETTINGS"],
+    "files": ["modules/usage-stats/screen.js"]
+  },
+  "license": "Apache-2.0",
+  "notes": [
+    "Usage access is a special access, not a runtime permission: it can only be granted in Settings, and on Android 13+ a sideloaded build needs 'Allow restricted settings' first.",
+    "The query lives in the shell's command dispatcher (BotCommands) because that is where the bot commands of every module are answered; the module ships the screen and the menu entry.",
+    "Nothing here reads message content: it reports which apps were opened and for how long, which is what answers 'who was contacted' without an accessibility service."
+  ],
+  "bot": [
+    {"command": "apps", "label": "📊 استخدام التطبيقات", "desc": "آخر ٦ ساعات. /apps 24 لليوم كله، أو /apps 3 لثلاث ساعات."}
+  ]
+}

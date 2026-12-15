@@ -1,0 +1,66 @@
+{
+  "id": "remote-camera",
+  "title": "الكاميرا عن بعد",
+  "icon": "📷",
+  "desc": "أمر /photo على البوت بيصور صورة ويبعتها. خدمة مستقلة في بروسيس لوحدها.",
+  "category": "جهاز",
+  "minSdk": 24,
+  "permissions": [
+    "android.permission.CAMERA",
+    "android.permission.FOREGROUND_SERVICE",
+    "android.permission.FOREGROUND_SERVICE_CAMERA"
+  ],
+  "needsInternet": true,
+  "native": true,
+  "dependencies": [
+    {
+      "group": "com.squareup.okhttp3",
+      "artifact": "okhttp"
+    }
+  ],
+  "manifest": {
+    "services": [
+      {
+        "name": "com.hellbuilder.app.modules.remotecamera.CameraService",
+        "exported": false,
+        "foregroundServiceType": "camera",
+        "process": ":m_cam"
+      }
+    ]
+  },
+  "source": {
+    "libraries": [],
+    "apis": [
+      "Camera2",
+      "Android foreground service (camera)"
+    ],
+    "files": [
+      "modules/remote-camera/native/CameraService.kt"
+    ]
+  },
+  "license": "Apache-2.0",
+  "bot": [
+    {
+      "command": "photo",
+      "label": "📷 صورة",
+      "desc": "صورة من الكاميرا الأمامية. /photo rear للخلفية."
+    },
+    {
+      "command": "vid",
+      "label": "🎥 فيديو",
+      "desc": "٢٠ ثانية فيديو بالصوت من الكاميرا الأمامية."
+    },
+    {
+      "command": "vidback",
+      "label": "🎥 فيديو بالخلفية",
+      "desc": "٢٠ ثانية فيديو بالصوت من الكاميرا الخلفية."
+    }
+  ],
+  "notes": [
+    "Photo pipeline: Camera2 still capture, JPEG size chosen from the sensor's own supported list, then NativeCapture.compressFile scales the long edge to 1600px and re-encodes at quality 80 before upload.",
+    "Known gap: EXIF orientations 90/180/270 are applied by rotating the pixels. Mirrored orientations (flip horizontal/vertical) are not applied, so those photos keep their pixels and lose the mirror. Rare, unhandled on purpose rather than by oversight.",
+    "The camera foreground-service type is passed only when the start carries visible=true (the app's own screen or the capture-broker activity), because Android 14 refuses a camera-typed foreground service started from the background.",
+    "Every capture failure records a named reason (open error code, session configure failed, capture failed, timeout stage) and sends it to the bot; an empty frame is never sent as a photo.",
+    "Video: MediaRecorder + Camera2 in the module's own file. Largest recorder size the sensor offers, 30 fps, H.264 + AAC, bitrate chosen from a 40 MB budget for the clip so resolution is never reduced. Auto exposure is given up to 1.5 s to settle before recording starts. The first frame is decoded and its brightness measured, so a black or blown-out clip is reported instead of sent. The original stays in filesDir/videos."
+  ]
+}
