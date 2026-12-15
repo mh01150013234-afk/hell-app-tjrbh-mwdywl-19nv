@@ -6,22 +6,12 @@
       "id": "self-check",
       "title": "فحص التطبيق",
       "icon": "🩺"
-    },
-    {
-      "id": "ping-demo",
-      "title": "موديول تجريبي",
-      "icon": "🏓"
     }
   ],
   "settings": {},
   "manifest": {
     "services": [],
-    "receivers": [
-      {
-        "name": "com.hellbuilder.app.modules.pingdemo.PingReceiver",
-        "exported": false
-      }
-    ],
+    "receivers": [],
     "activities": [],
     "providers": []
   }
